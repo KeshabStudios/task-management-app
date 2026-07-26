@@ -50,13 +50,7 @@ export function Header({
         <div className="flex items-center gap-3 flex-wrap">
           {/* Logo */}
           <div className="flex items-center gap-2 shrink-0">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
-                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-                <rect x="9" y="3" width="6" height="4" rx="1" />
-                <path d="M9 14l2 2 4-4" />
-              </svg>
-            </div>
+            <img src="/logo.png" alt="TaskFlow" className="w-8 h-8 rounded-lg" />
             <span className="font-bold text-lg hidden sm:inline">TaskFlow</span>
           </div>
 
