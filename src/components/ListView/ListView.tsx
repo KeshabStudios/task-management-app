@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import {
   Table,
   TableBody,
@@ -105,15 +106,17 @@ export function ListView({ tasks, onEdit, onDelete, onClick }: ListViewProps) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {sorted.map((task) => (
-            <TaskTableRow
-              key={task.id}
-              task={task}
-              onEdit={onEdit}
-              onDelete={onDelete}
-              onClick={onClick}
-            />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {sorted.map((task) => (
+              <TaskTableRow
+                key={task.id}
+                task={task}
+                onEdit={onEdit}
+                onDelete={onDelete}
+                onClick={onClick}
+              />
+            ))}
+          </AnimatePresence>
         </TableBody>
       </Table>
     </div>

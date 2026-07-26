@@ -13,8 +13,8 @@ import {
   STATUS_LABELS,
   PRIORITY_LABELS,
   PRIORITY_COLORS,
-  CATEGORY_LABELS,
-  CATEGORY_COLORS,
+  getCategoryLabel,
+  getCategoryColor,
 } from "@/types";
 
 interface TaskDetailModalProps {
@@ -41,8 +41,8 @@ export function TaskDetailModal({ open, onOpenChange, task, onEdit, onDelete }: 
               {PRIORITY_LABELS[task.priority]}
             </Badge>
             <Badge variant="outline">{STATUS_LABELS[task.status]}</Badge>
-            <Badge variant="secondary" className={CATEGORY_COLORS[task.category]}>
-              {CATEGORY_LABELS[task.category]}
+            <Badge variant="secondary" className={getCategoryColor(task.category)}>
+              {getCategoryLabel(task.category)}
             </Badge>
           </div>
 

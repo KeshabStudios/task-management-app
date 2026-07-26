@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { toast } from "sonner";
 import { Header } from "@/components/Header/Header";
 import { KanbanView } from "@/components/Board/KanbanView";
 import { ListView } from "@/components/ListView/ListView";
@@ -9,9 +10,11 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useFilterTasks, type FilterState } from "@/hooks/useFilterTasks";
 import { sampleTasks } from "@/data/sampleTasks";
 import type { Task, TaskStatus, ViewMode } from "@/types";
+import { format, isPast, isToday, parseISO } from "date-fns";
 
 export function TaskApp() {
   const [tasks, setTasks] = useLocalStorage<Task[]>("taskflow-tasks", sampleTasks);
+  const [customCategories, setCustomCategories] = useLocalStorage<string[]>("taskflow-custom-categories", []);
   const [viewMode, setViewMode] = useState<ViewMode>("kanban");
   const [filters, setFilters] = useState<FilterState>({
     search: "",
@@ -19,6 +22,7 @@ export function TaskApp() {
     priority: "all",
     category: "all",
   });
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Modal states
   const [formOpen, setFormOpen] = useState(false);
@@ -28,6 +32,34 @@ export function TaskApp() {
   const [addStatus, setAddStatus] = useState<TaskStatus>("todo");
 
   const filteredTasks = useFilterTasks(tasks, filters);
+
+  // Due date reminders
+  const dueReminders = (() => {
+    const now = new Date();
+    let today = 0;
+    let overdue = 0;
+    for (const task of tasks) {
+      if (!task.dueDate || task.status === "done") continue;
+      const due = new Date(task.dueDate + "T00:00:00");
+      if (isToday(due)) today++;
+      else if (isPast(due)) overdue++;
+    }
+    return { today, overdue };
+  })();
+
+  // Show due-date toast on mount
+  useEffect(() => {
+    if (dueReminders.today > 0 || dueReminders.overdue > 0) {
+      const msgs: string[] = [];
+      if (dueReminders.overdue > 0) msgs.push(`${dueReminders.overdue} task${dueReminders.overdue > 1 ? "s" : ""} overdue`);
+      if (dueReminders.today > 0) msgs.push(`${dueReminders.today} task${dueReminders.today > 1 ? "s" : ""} due today`);
+      toast(msgs.join(" · "), {
+        icon: "⏰",
+        description: "Check your task board",
+        duration: 5000,
+      });
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const generateId = useCallback(() => {
     return Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -41,6 +73,7 @@ export function TaskApp() {
         createdAt: new Date().toISOString(),
       };
       setTasks((prev) => [newTask, ...prev]);
+      toast.success("Task created", { description: `"${newTask.title}" has been added.` });
     },
     [setTasks, generateId],
   );
@@ -51,6 +84,7 @@ export function TaskApp() {
       setTasks((prev) =>
         prev.map((t) => (t.id === editingTask.id ? { ...t, ...data } : t)),
       );
+      toast.success("Task updated", { description: `"${data.title}" has been updated.` });
     },
     [editingTask, setTasks],
   );
@@ -58,6 +92,7 @@ export function TaskApp() {
   const handleDeleteTask = useCallback(() => {
     if (!deleteTarget) return;
     setTasks((prev) => prev.filter((t) => t.id !== deleteTarget.id));
+    toast.success("Task deleted", { description: `"${deleteTarget.title}" has been removed.` });
     setDeleteTarget(null);
   }, [deleteTarget, setTasks]);
 
@@ -68,6 +103,68 @@ export function TaskApp() {
       );
     },
     [setTasks],
+  );
+
+  // Export JSON
+  const handleExportJSON = useCallback(() => {
+    const data = JSON.stringify(tasks, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `taskflow-backup-${format(new Date(), "yyyy-MM-dd")}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success("Tasks exported", { description: "JSON backup downloaded." });
+  }, [tasks]);
+
+  // Import JSON
+  const handleImportJSON = useCallback(() => {
+    fileInputRef.current?.click();
+  }, []);
+
+  const handleFileChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const imported = JSON.parse(event.target?.result as string) as Task[];
+          if (!Array.isArray(imported)) throw new Error("Invalid format");
+          setTasks(imported);
+          toast.success("Tasks imported", {
+            description: `${imported.length} task${imported.length !== 1 ? "s" : ""} loaded.`,
+          });
+        } catch {
+          toast.error("Import failed", { description: "The file format is invalid." });
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    },
+    [setTasks],
+  );
+
+  // Custom categories
+  const handleAddCategory = useCallback(
+    (category: string) => {
+      setCustomCategories((prev) => [...new Set([...prev, category])]);
+    },
+    [setCustomCategories],
+  );
+
+  const handleRemoveCategory = useCallback(
+    (category: string) => {
+      setCustomCategories((prev) => prev.filter((c) => c !== category));
+      // Reset tasks with this category to "other"
+      setTasks((prev) =>
+        prev.map((t) => (t.category === category ? { ...t, category: "other" } : t)),
+      );
+    },
+    [setCustomCategories, setTasks],
   );
 
   const openAddModal = useCallback((status?: TaskStatus) => {
@@ -108,7 +205,19 @@ export function TaskApp() {
         filters={filters}
         onFilterChange={setFilters}
         onAddTask={() => openAddModal()}
+        onExportJSON={handleExportJSON}
+        onImportJSON={handleImportJSON}
         taskCount={filteredTasks.length}
+        dueReminders={dueReminders}
+        customCategories={customCategories}
+      />
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json"
+        className="hidden"
+        onChange={handleFileChange}
       />
 
       <main className="flex-1 overflow-auto p-4">
@@ -138,6 +247,9 @@ export function TaskApp() {
         onSubmit={handleFormSubmit}
         initialData={editingTask}
         defaultStatus={addStatus}
+        customCategories={customCategories}
+        onAddCategory={handleAddCategory}
+        onRemoveCategory={handleRemoveCategory}
       />
 
       <ConfirmModal

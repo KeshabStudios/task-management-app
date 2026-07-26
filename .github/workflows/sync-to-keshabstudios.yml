@@ -1,0 +1,21 @@
+name: Sync to KeshabStudios
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to KeshabStudios
+        env:
+          PAT: ${{ secrets.KESHASTUDIOS_PAT }}
+        run: |
+          git remote add keshabstudios https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git
+          git push keshabstudios main --force

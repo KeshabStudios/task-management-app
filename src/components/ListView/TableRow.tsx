@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { TableCell, TableRow as Row } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -5,7 +6,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/types";
-import { STATUS_LABELS, PRIORITY_LABELS, PRIORITY_COLORS, CATEGORY_LABELS, CATEGORY_COLORS } from "@/types";
+import { STATUS_LABELS, PRIORITY_LABELS, PRIORITY_COLORS, getCategoryLabel, getCategoryColor } from "@/types";
 
 interface TableRowProps {
   task: Task;
@@ -16,8 +17,13 @@ interface TableRowProps {
 
 export function TableRow({ task, onEdit, onDelete, onClick }: TableRowProps) {
   return (
-    <Row
-      className="cursor-pointer hover:bg-muted/50 transition-colors"
+    <motion.tr
+      layout
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, height: 0 }}
+      transition={{ duration: 0.2 }}
+      className="cursor-pointer hover:bg-muted/50 transition-colors border-b"
       onClick={() => onClick(task)}
     >
       <TableCell className="font-medium">{task.title}</TableCell>
@@ -32,8 +38,8 @@ export function TableRow({ task, onEdit, onDelete, onClick }: TableRowProps) {
         </Badge>
       </TableCell>
       <TableCell>
-        <Badge variant="secondary" className={cn("text-xs", CATEGORY_COLORS[task.category])}>
-          {CATEGORY_LABELS[task.category]}
+        <Badge variant="secondary" className={cn("text-xs", getCategoryColor(task.category))}>
+          {getCategoryLabel(task.category)}
         </Badge>
       </TableCell>
       <TableCell className="text-sm text-muted-foreground">
@@ -65,6 +71,6 @@ export function TableRow({ task, onEdit, onDelete, onClick }: TableRowProps) {
           </Button>
         </div>
       </TableCell>
-    </Row>
+    </motion.tr>
   );
 }

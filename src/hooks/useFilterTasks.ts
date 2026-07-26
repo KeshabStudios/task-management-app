@@ -1,11 +1,11 @@
 import { useMemo } from "react";
-import type { Task, TaskPriority, TaskStatus, TaskCategory } from "@/types";
+import type { Task, TaskPriority, TaskStatus } from "@/types";
 
 export interface FilterState {
   search: string;
   status: TaskStatus | "all";
   priority: TaskPriority | "all";
-  category: TaskCategory | "all";
+  category: string | "all";
 }
 
 export function useFilterTasks(tasks: Task[], filters: FilterState) {

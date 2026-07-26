@@ -1,6 +1,7 @@
 import { useDroppable } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
 import { TaskCard } from "./TaskCard";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,13 +33,22 @@ export function Column({ status, tasks, onEdit, onDelete, onClick, onAddTask }: 
   const taskIds = tasks.map((t) => t.id);
 
   return (
-    <div className="flex flex-col h-full min-h-[300px]" ref={setNodeRef}>
+    <motion.div
+      layout
+      className="flex flex-col h-full min-h-[300px]"
+      ref={setNodeRef}
+    >
       <div className="flex items-center justify-between mb-3 px-1">
         <div className="flex items-center gap-2">
           <h3 className="font-semibold text-sm">{STATUS_LABELS[status]}</h3>
-          <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+          <motion.span
+            key={tasks.length}
+            initial={{ scale: 1.5, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full"
+          >
             {tasks.length}
-          </span>
+          </motion.span>
         </div>
         <Button
           variant="ghost"
@@ -64,24 +74,31 @@ export function Column({ status, tasks, onEdit, onDelete, onClick, onAddTask }: 
           )}
         >
           <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
-            {tasks.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">
-                Drop tasks here
-              </p>
-            ) : (
-              tasks.map((task) => (
-                <TaskCard
-                  key={task.id}
-                  task={task}
-                  onEdit={onEdit}
-                  onDelete={onDelete}
-                  onClick={onClick}
-                />
-              ))
-            )}
+            <AnimatePresence mode="popLayout">
+              {tasks.length === 0 ? (
+                <motion.p
+                  key="empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-sm text-muted-foreground text-center py-8"
+                >
+                  Drop tasks here
+                </motion.p>
+              ) : (
+                tasks.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    onEdit={onEdit}
+                    onDelete={onDelete}
+                    onClick={onClick}
+                  />
+                ))
+              )}
+            </AnimatePresence>
           </SortableContext>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 }
