@@ -13,6 +13,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Debug secret length
+        env:
+          PAT: ${{ secrets.KESHASTUDIOS_PAT }}
+        run: |
+          echo "Secret length: ${#PAT}"
+          if [ -z "$PAT" ]; then
+            echo "ERROR: PAT is empty!"
+            exit 1
+          fi
+
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
