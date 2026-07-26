@@ -8,19 +8,19 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          set -x  # Enable debug output
+          # Remove interfering credential helpers from actions/checkout
+          git config --global --unset-all credential.helper || true
+          git config --global --unset-all http.https://github.com/.extraheader || true
 
-          # Fresh clone and push - avoids actions/checkout credential pollution
-          echo "Cloning source repo..."
-          git clone --bare "https://github.com/Keshab1997/task-management-app.git" /tmp/repo
-          echo "Clone complete."
-
-          cd /tmp/repo
-          echo "Pushing to KeshabStudios..."
-          git push --mirror --force \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
-          echo "Push complete."
+          # Push directly with our PAT
+          git push --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
+            main
