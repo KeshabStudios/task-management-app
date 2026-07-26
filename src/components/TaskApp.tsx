@@ -6,6 +6,7 @@ import { ListView } from "@/components/ListView/ListView";
 import { TaskFormModal } from "@/components/Modals/TaskFormModal";
 import { ConfirmModal } from "@/components/Modals/ConfirmModal";
 import { TaskDetailModal } from "@/components/Modals/TaskDetailModal";
+import { OnboardingTutorial } from "@/components/OnboardingTutorial";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useFilterTasks, type FilterState } from "@/hooks/useFilterTasks";
 import { sampleTasks } from "@/data/sampleTasks";
@@ -32,6 +33,10 @@ export function TaskApp() {
   const [addStatus, setAddStatus] = useState<TaskStatus>("todo");
 
   const filteredTasks = useFilterTasks(tasks, filters);
+
+  // Tutorial state
+  const [tutorialDone, setTutorialDone] = useLocalStorage("taskflow-tutorial-done", false);
+  const [tutorialOpen, setTutorialOpen] = useState(!tutorialDone);
 
   // Due date reminders
   const dueReminders = (() => {
@@ -138,6 +143,16 @@ export function TaskApp() {
     fileInputRef.current?.click();
   }, []);
 
+  const handleOpenHelp = useCallback(() => {
+    setTutorialDone(false);
+    setTutorialOpen(true);
+  }, [setTutorialDone]);
+
+  const handleCloseTutorial = useCallback(() => {
+    setTutorialOpen(false);
+    setTutorialDone(true);
+  }, [setTutorialDone]);
+
   const handleFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
@@ -220,6 +235,7 @@ export function TaskApp() {
         onAddTask={() => openAddModal()}
         onExportJSON={handleExportJSON}
         onImportJSON={handleImportJSON}
+        onHelp={handleOpenHelp}
         taskCount={filteredTasks.length}
         dueReminders={dueReminders}
         customCategories={customCategories}
@@ -287,6 +303,8 @@ export function TaskApp() {
           openDeleteConfirm(task);
         }}
       />
+
+      <OnboardingTutorial open={tutorialOpen} onClose={handleCloseTutorial} />
     </div>
   );
 }

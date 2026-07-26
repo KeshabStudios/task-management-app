@@ -1,6 +1,6 @@
 import {
   Search, List, Columns, Moon, Sun, Plus, FilterX,
-  Download, Upload, Bell,
+  Download, Upload, Bell, CircleHelp,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ interface HeaderProps {
   onAddTask: () => void;
   onExportJSON: () => void;
   onImportJSON: () => void;
+  onHelp: () => void;
   taskCount: number;
   dueReminders: { today: number; overdue: number };
   customCategories: string[];
@@ -43,6 +44,7 @@ export function Header({
   onAddTask,
   onExportJSON,
   onImportJSON,
+  onHelp,
   taskCount,
   dueReminders,
   customCategories,
@@ -206,6 +208,16 @@ export function Header({
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>Import JSON</TooltipContent>
+              </Tooltip>
+
+              {/* Help */}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-9 w-9" onClick={onHelp} title="Help & tutorial">
+                    <CircleHelp className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Help & tutorial</TooltipContent>
               </Tooltip>
 
               {/* Theme toggle */}
