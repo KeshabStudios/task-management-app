@@ -13,28 +13,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Debug secret length
-        env:
-          PAT: ${{ secrets.KESHASTUDIOS_PAT }}
-        run: |
-          echo "Secret length: ${#PAT}"
-          if [ -z "$PAT" ]; then
-            echo "ERROR: PAT is empty!"
-            exit 1
-          fi
-
-      - name: Test PAT with curl
-        env:
-          PAT: ${{ secrets.KESHASTUDIOS_PAT }}
-        run: |
-          echo "Testing PAT..."
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: token ${PAT}" "https://api.github.com/user")
-          echo "API status: $STATUS"
-          curl -s -H "Authorization: token ${PAT}" "https://api.github.com/repos/KeshabStudios/task-management-app" | python3 -c "import sys,json; d=json.load(sys.stdin); print(f'push: {d.get(\"permissions\",{}).get(\"push\",\"no\")}')"
-
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          git remote add keshabstudios https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git
-          git push keshabstudios main --force
+          git push --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
+            main
