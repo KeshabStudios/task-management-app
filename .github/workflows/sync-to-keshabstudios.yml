@@ -8,8 +8,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -17,6 +16,11 @@ jobs:
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
+          # Clear any credential helpers that might interfere
+          git config --global --unset-all credential.helper || true
+          git config --global --unset-all http.extraheader || true
+
+          # Push directly with inline credentials
           git push --force \
             "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
-            main
+            main 2>&1
