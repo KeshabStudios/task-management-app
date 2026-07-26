@@ -25,6 +25,7 @@ interface KanbanViewProps {
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
   onClick: (task: Task) => void;
+  onToggleComplete: (task: Task) => void;
   onAddTask: (status: TaskStatus) => void;
 }
 
@@ -46,6 +47,7 @@ export function KanbanView({
   onEdit,
   onDelete,
   onClick,
+  onToggleComplete,
   onAddTask,
 }: KanbanViewProps) {
   const [activeTask, setActiveTask] = useState<Task | null>(null);
@@ -137,6 +139,7 @@ export function KanbanView({
             onEdit={onEdit}
             onDelete={onDelete}
             onClick={onClick}
+            onToggleComplete={onToggleComplete}
             onAddTask={onAddTask}
           />
         ))}
@@ -150,6 +153,7 @@ export function KanbanView({
               onEdit={() => {}}
               onDelete={() => {}}
               onClick={() => {}}
+              onToggleComplete={() => {}}
             />
           </div>
         )}

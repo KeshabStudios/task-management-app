@@ -15,6 +15,7 @@ interface ColumnProps {
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
   onClick: (task: Task) => void;
+  onToggleComplete: (task: Task) => void;
   onAddTask: (status: TaskStatus) => void;
 }
 
@@ -24,7 +25,7 @@ const columnColors: Record<TaskStatus, string> = {
   "done": "border-t-emerald-500",
 };
 
-export function Column({ status, tasks, onEdit, onDelete, onClick, onAddTask }: ColumnProps) {
+export function Column({ status, tasks, onEdit, onDelete, onClick, onToggleComplete, onAddTask }: ColumnProps) {
   const { setNodeRef, isOver } = useDroppable({
     id: `column-${status}`,
     data: { type: "column", status },
@@ -92,6 +93,7 @@ export function Column({ status, tasks, onEdit, onDelete, onClick, onAddTask }: 
                     onEdit={onEdit}
                     onDelete={onDelete}
                     onClick={onClick}
+                    onToggleComplete={onToggleComplete}
                   />
                 ))
               )}

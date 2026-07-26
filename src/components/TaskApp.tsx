@@ -105,6 +105,19 @@ export function TaskApp() {
     [setTasks],
   );
 
+  const handleToggleComplete = useCallback(
+    (task: Task) => {
+      const newStatus = task.status === "done" ? "todo" : "done";
+      setTasks((prev) =>
+        prev.map((t) => (t.id === task.id ? { ...t, status: newStatus } : t)),
+      );
+      if (newStatus === "done") {
+        toast.success("Task completed 🎉", { description: `"${task.title}" is now done.` });
+      }
+    },
+    [setTasks],
+  );
+
   // Export JSON
   const handleExportJSON = useCallback(() => {
     const data = JSON.stringify(tasks, null, 2);
@@ -228,6 +241,7 @@ export function TaskApp() {
             onEdit={openEditModal}
             onDelete={openDeleteConfirm}
             onClick={openDetail}
+            onToggleComplete={handleToggleComplete}
             onAddTask={openAddModal}
           />
         ) : (

@@ -3,6 +3,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { GripVertical, Pencil, Trash2, CalendarDays } from "lucide-react";
 import { format, isPast, isToday } from "date-fns";
 import type { Task } from "@/types";
@@ -15,9 +16,10 @@ interface TaskCardProps {
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
   onClick: (task: Task) => void;
+  onToggleComplete: (task: Task) => void;
 }
 
-export function TaskCard({ task, onEdit, onDelete, onClick }: TaskCardProps) {
+export function TaskCard({ task, onEdit, onDelete, onClick, onToggleComplete }: TaskCardProps) {
   const {
     attributes,
     listeners,
@@ -69,7 +71,17 @@ export function TaskCard({ task, onEdit, onDelete, onClick }: TaskCardProps) {
                 <GripVertical className="h-4 w-4 text-muted-foreground" />
               </button>
 
-              <div className="flex-1 min-w-0">
+              <div className="flex items-start gap-2 flex-1 min-w-0">
+                <Checkbox
+                  checked={task.status === "done"}
+                  onCheckedChange={() => onToggleComplete(task)}
+                  onClick={(e) => e.stopPropagation()}
+                  className={cn(
+                    "mt-0.5 shrink-0",
+                    task.status === "done" && "text-emerald-600 border-emerald-500",
+                  )}
+                />
+                <div className="flex-1 min-w-0">
                 <h3 className="font-medium text-sm leading-tight mb-1.5 truncate">
                   {task.title}
                 </h3>
@@ -103,6 +115,7 @@ export function TaskCard({ task, onEdit, onDelete, onClick }: TaskCardProps) {
                   </span>
                 )}
               </div>
+            </div>
 
               <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                 <Button
