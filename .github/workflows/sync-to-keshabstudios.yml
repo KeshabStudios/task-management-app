@@ -12,18 +12,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Debug git config
-        run: |
-          git config --global --list
-          git config --local --list
-
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          # Use a fresh git directory - no interference from actions/checkout
-          cd /tmp
-          git clone --bare "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" source-repo
-          cd source-repo
-          git remote add target "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
-          git push target --mirror --force
+          # Remove credential helpers that actions/checkout sets (interferes with our PAT)
+          git config --global --unset-all credential.helper || true
+          git config --global --unset-all http.https://github.com/.extraheader || true
+
+          # Push with our PAT
+          git push --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
+            main
