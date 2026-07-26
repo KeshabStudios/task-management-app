@@ -8,26 +8,12 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Test PAT directly
+      - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          # Test 1: Basic curl
-          echo "=== Test 1: curl with PAT ==="
-          curl -s -o /dev/null -w "HTTP %{http_code}\n" \
-            -H "Authorization: token ${PAT}" \
-            "https://api.github.com/repos/KeshabStudios/task-management-app"
-
-          # Test 2: Git push with URL-embedded credentials (no prior git config)
-          echo "=== Test 2: fresh git push ==="
-          cd /tmp
-          git init test-repo
-          cd test-repo
-          echo "test" > test.txt
-          git add test.txt
-          git config user.email "test@test.com"
-          git config user.name "Test"
-          git commit -m "test"
-          git push --force \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
-            main 2>&1 || echo "PUSH FAILED WITH $?"
+          # Fresh clone and push - avoids actions/checkout credential pollution
+          git clone --bare "https://github.com/Keshab1997/task-management-app.git" /tmp/repo
+          cd /tmp/repo
+          git push --mirror --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
