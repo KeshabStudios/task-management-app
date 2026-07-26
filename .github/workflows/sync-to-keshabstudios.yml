@@ -12,8 +12,15 @@ jobs:
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
+          set -x  # Enable debug output
+
           # Fresh clone and push - avoids actions/checkout credential pollution
+          echo "Cloning source repo..."
           git clone --bare "https://github.com/Keshab1997/task-management-app.git" /tmp/repo
+          echo "Clone complete."
+
           cd /tmp/repo
+          echo "Pushing to KeshabStudios..."
           git push --mirror --force \
             "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
+          echo "Push complete."
