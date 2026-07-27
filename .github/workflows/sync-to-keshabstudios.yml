@@ -8,14 +8,17 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          # Use the already checked-out repo and push to target
-          git push --force --mirror \
-            https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git
+          # Step 1: Clone using GITHUB_TOKEN
+          git clone --bare \
+            "https://oauth2:${GITHUB_TOKEN}@github.com/Keshab1997/task-management-app.git" \
+            /tmp/repo
+
+          # Step 2: Push using PAT
+          cd /tmp/repo
+          git remote add target \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
+          git push target --mirror --force
