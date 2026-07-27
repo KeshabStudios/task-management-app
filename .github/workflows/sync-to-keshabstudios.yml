@@ -11,13 +11,14 @@ jobs:
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Step 1: Clone using GITHUB_TOKEN
+          # Clone using the default GITHUB_TOKEN
           git clone --bare \
-            "https://oauth2:${GITHUB_TOKEN}@github.com/Keshab1997/task-management-app.git" \
+            "https://x-access-token:${GH_TOKEN}@github.com/Keshab1997/task-management-app.git" \
             /tmp/repo
 
-          # Step 2: Push using PAT
+          # Push using PAT
           cd /tmp/repo
           git remote add target \
             "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
