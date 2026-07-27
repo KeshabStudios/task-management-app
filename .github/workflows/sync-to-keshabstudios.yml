@@ -11,11 +11,12 @@ jobs:
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Clone using GITHUB_TOKEN (auto-available), push using PAT
           git clone --bare \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/Keshab1997/task-management-app.git" \
-            /tmp/repo
+            "https://x-access-token:${GH_TOKEN}@github.com/Keshab1997/task-management-app.git" \
+            /tmp/repo 2>&1
+          echo "--- Clone done, pushing ---"
           cd /tmp/repo
           git push --mirror --force \
             "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
