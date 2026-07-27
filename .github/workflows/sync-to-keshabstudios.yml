@@ -11,12 +11,14 @@ jobs:
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Fresh repo - avoids actions/checkout credential pollution
           cd /tmp
           git init repo
           cd repo
-          git remote add origin https://github.com/Keshab1997/task-management-app.git
+          git remote add origin \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/Keshab1997/task-management-app.git"
           git fetch origin main
           git reset --hard origin/main
           git push --force \
