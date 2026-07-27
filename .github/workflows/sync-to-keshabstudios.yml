@@ -15,8 +15,8 @@ jobs:
         run: |
           git clone --bare \
             "https://x-access-token:${GH_TOKEN}@github.com/Keshab1997/task-management-app.git" \
-            /tmp/repo 2>&1
-          echo "--- Clone done, pushing ---"
+            /tmp/repo
           cd /tmp/repo
-          git push --mirror --force \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
+          git push --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
+            refs/heads/main:refs/heads/main
