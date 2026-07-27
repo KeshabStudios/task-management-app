@@ -8,12 +8,19 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - name: Push to KeshabStudios
-        uses: ad-m/github-push-action@v0.8.0
-        with:
-          github_token: ${{ secrets.KESHASTUDIOS_PAT }}
-          force: true
-          repository: KeshabStudios/task-management-app
-          branch: main
+        env:
+          PAT: ${{ secrets.KESHASTUDIOS_PAT }}
+        run: |
+          # Authenticate gh with our PAT
+          echo "${PAT}" | gh auth login --with-token
+          
+          # Setup gh as git credential helper
+          gh auth setup-git
+          
+          # Clone using the existing available token
+          git clone --bare "https://github.com/Keshab1997/task-management-app.git" /tmp/repo
+          
+          # Push using gh's authenticated credentials
+          cd /tmp/repo
+          git push --mirror --force "https://github.com/KeshabStudios/task-management-app.git"
