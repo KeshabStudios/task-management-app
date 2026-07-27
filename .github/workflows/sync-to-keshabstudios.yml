@@ -13,10 +13,11 @@ jobs:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git clone --bare \
+          # Full clone (not bare) - avoids bare repo refspec issues
+          git clone \
             "https://x-access-token:${GH_TOKEN}@github.com/Keshab1997/task-management-app.git" \
             /tmp/repo
           cd /tmp/repo
-          git push --force \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
-            refs/heads/main:refs/heads/main
+          git remote add target \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
+          git push target main --force
