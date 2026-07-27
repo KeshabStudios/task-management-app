@@ -8,20 +8,12 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Push to KeshabStudios
-        env:
-          PAT: ${{ secrets.KESHASTUDIOS_PAT }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # Fresh repo - avoids actions/checkout credential pollution
-          cd /tmp
-          git init sync-repo
-          cd sync-repo
-          git remote add origin \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/Keshab1997/task-management-app.git"
-          git fetch origin main
-          git branch main FETCH_HEAD
-          git checkout main
-          git push --force \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
-            main
+        uses: ad-m/github-push-action@v0.8.0
+        with:
+          github_token: ${{ secrets.KESHASTUDIOS_PAT }}
+          force: true
+          repository: KeshabStudios/task-management-app
+          branch: main
