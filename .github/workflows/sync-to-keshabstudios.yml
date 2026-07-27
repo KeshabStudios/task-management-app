@@ -12,15 +12,10 @@ jobs:
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          # Authenticate gh with our PAT
-          echo "${PAT}" | gh auth login --with-token
-          
-          # Setup gh as git credential helper
-          gh auth setup-git
-          
-          # Clone using the existing available token
-          git clone --bare "https://github.com/Keshab1997/task-management-app.git" /tmp/repo
-          
-          # Push using gh's authenticated credentials
+          # Clone using GITHUB_TOKEN (auto-available), push using PAT
+          git clone --bare \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/Keshab1997/task-management-app.git" \
+            /tmp/repo
           cd /tmp/repo
-          git push --mirror --force "https://github.com/KeshabStudios/task-management-app.git"
+          git push --mirror --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
