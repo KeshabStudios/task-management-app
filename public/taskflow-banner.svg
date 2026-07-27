@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+    <filter id="cardShadow">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" rx="16"/>
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="1200" height="56" fill="url(#header)" rx="0"/>
+  <text x="32" y="36" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" fill="#fff">📋 TaskFlow</text>
+  <!-- Search bar -->
+  <rect x="320" y="14" width="280" height="28" rx="14" fill="#fff" opacity="0.2"/>
+  <text x="340" y="33" font-family="system-ui, sans-serif" font-size="13" fill="#fff" opacity="0.7">🔍  Search tasks...</text>
+  <!-- Filter pills -->
+  <rect x="620" y="14" width="80" height="28" rx="14" fill="#fff" opacity="0.15"/>
+  <text x="640" y="34" font-family="system-ui, sans-serif" font-size="12" fill="#fff" opacity="0.85">Status ▼</text>
+  <rect x="710" y="14" width="90" height="28" rx="14" fill="#fff" opacity="0.15"/>
+  <text x="730" y="34" font-family="system-ui, sans-serif" font-size="12" fill="#fff" opacity="0.85">Priority ▼</text>
+  <rect x="810" y="14" width="100" height="28" rx="14" fill="#fff" opacity="0.15"/>
+  <text x="830" y="34" font-family="system-ui, sans-serif" font-size="12" fill="#fff" opacity="0.85">Category ▼</text>
+  <!-- Dark mode toggle -->
+  <circle cx="1130" cy="28" r="12" fill="#fff" opacity="0.2"/>
+  <text x="1124" y="33" font-family="system-ui, sans-serif" font-size="14" fill="#fff">🌙</text>
+  <!-- Export -->
+  <rect x="1060" y="15" width="55" height="26" rx="6" fill="#fff" opacity="0.15"/>
+  <text x="1068" y="33" font-family="system-ui, sans-serif" font-size="11" fill="#fff">📤 Export</text>
+
+  <!-- Column 1: To Do -->
+  <rect x="24" y="76" width="368" height="8" rx="4" fill="#F87171"/>
+  <rect x="24" y="84" width="368" height="530" rx="0 0 12 12" fill="#fff" filter="url(#shadow)"/>
+  <text x="44" y="118" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#374151">📝 To Do</text>
+  <rect x="340" y="104" width="32" height="22" rx="11" fill="#F3F4F6"/>
+  <text x="351" y="119" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#6B7280">5</text>
+
+  <!-- Task Card 1 -->
+  <rect x="40" y="136" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="40" y="136" width="4" height="90" rx="2" fill="#F59E0B"/>
+  <rect x="58" y="150" width="50" height="18" rx="4" fill="#FEF3C7"/>
+  <text x="62" y="163" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#D97706">MEDIUM</text>
+  <text x="58" y="187" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#1F2937">Design landing page</text>
+  <text x="58" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Create hero section mockup</text>
+  <text x="58" y="218" font-family="system-ui, sans-serif" font-size="10" fill="#F87171">📅 Today</text>
+
+  <!-- Task Card 2 -->
+  <rect x="40" y="238" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="40" y="238" width="4" height="90" rx="2" fill="#3B82F6"/>
+  <rect x="58" y="252" width="40" height="18" rx="4" fill="#DBEAFE"/>
+  <text x="63" y="265" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2563EB">LOW</text>
+  <text x="58" y="289" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#1F2937">Update resume</text>
+  <text x="58" y="306" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Add latest experience</text>
+  <text x="58" y="320" font-family="system-ui, sans-serif" font-size="10" fill="#9CA3AF">📅 Aug 15</text>
+
+  <!-- Task Card 3 -->
+  <rect x="40" y="340" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="40" y="340" width="4" height="90" rx="2" fill="#EF4444"/>
+  <rect x="58" y="354" width="50" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="62" y="367" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#DC2626">URGENT</text>
+  <text x="58" y="391" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#1F2937">Fix payment bug</text>
+  <text x="58" y="408" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Checkout page error</text>
+  <text x="58" y="422" font-family="system-ui, sans-serif" font-size="10" fill="#F87171">📅 Yesterday</text>
+
+  <!-- + Add Task button -->
+  <rect x="40" y="442" width="336" height="36" rx="8" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4"/>
+  <text x="190" y="465" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#6B7280">+ Add Task</text>
+
+  <!-- Column 2: In Progress -->
+  <rect x="416" y="76" width="368" height="8" rx="4" fill="#FBBF24"/>
+  <rect x="416" y="84" width="368" height="530" rx="0 0 12 12" fill="#fff" filter="url(#shadow)"/>
+  <text x="436" y="118" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#374151">🔄 In Progress</text>
+  <rect x="732" y="104" width="32" height="22" rx="11" fill="#F3F4F6"/>
+  <text x="743" y="119" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#6B7280">3</text>
+
+  <!-- Task Card 4 -->
+  <rect x="432" y="136" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="432" y="136" width="4" height="90" rx="2" fill="#EF4444"/>
+  <rect x="450" y="150" width="50" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="454" y="163" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#DC2626">URGENT</text>
+  <text x="450" y="187" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#1F2937">API integration</text>
+  <text x="450" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Connect frontend with backend</text>
+  <text x="450" y="218" font-family="system-ui, sans-serif" font-size="10" fill="#F87171">📅 Aug 10</text>
+
+  <!-- Task Card 5 -->
+  <rect x="432" y="238" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="432" y="238" width="4" height="90" rx="2" fill="#F59E0B"/>
+  <rect x="450" y="252" width="50" height="18" rx="4" fill="#FEF3C7"/>
+  <text x="454" y="265" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#D97706">MEDIUM</text>
+  <text x="450" y="289" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#1F2937">Write unit tests</text>
+  <text x="450" y="306" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Cover main components</text>
+  <text x="450" y="320" font-family="system-ui, sans-serif" font-size="10" fill="#9CA3AF">📅 Aug 12</text>
+
+  <!-- Task Card 6 -->
+  <rect x="432" y="340" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="432" y="340" width="4" height="90" rx="2" fill="#10B981"/>
+  <rect x="450" y="354" width="50" height="18" rx="4" fill="#D1FAE5"/>
+  <text x="454" y="367" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#059669">DONE</text>
+  <text x="450" y="391" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#1F2937">Code review PR #42</text>
+  <text x="450" y="408" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Review authentication flow</text>
+  <text x="450" y="422" font-family="system-ui, sans-serif" font-size="10" fill="#9CA3AF">📅 Aug 8</text>
+
+  <!-- Column 3: Done -->
+  <rect x="808" y="76" width="368" height="8" rx="4" fill="#10B981"/>
+  <rect x="808" y="84" width="368" height="530" rx="0 0 12 12" fill="#fff" filter="url(#shadow)"/>
+  <text x="828" y="118" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#374151">✅ Done</text>
+  <rect x="1124" y="104" width="32" height="22" rx="11" fill="#F3F4F6"/>
+  <text x="1135" y="119" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#6B7280">4</text>
+
+  <!-- Task Card 7 -->
+  <rect x="824" y="136" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="824" y="136" width="4" height="90" rx="2" fill="#10B981"/>
+  <rect x="842" y="150" width="40" height="18" rx="4" fill="#D1FAE5"/>
+  <text x="848" y="163" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#059669">LOW</text>
+  <text x="842" y="187" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#9CA3AF" text-decoration="line-through">Set up CI/CD pipeline</text>
+  <text x="842" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">GitHub Actions config done</text>
+  <text x="842" y="218" font-family="system-ui, sans-serif" font-size="10" fill="#9CA3AF">✅ Completed Aug 7</text>
+
+  <!-- Task Card 8 -->
+  <rect x="824" y="238" width="336" height="90" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="824" y="238" width="4" height="90" rx="2" fill="#10B981"/>
+  <rect x="842" y="252" width="50" height="18" rx="4" fill="#D1FAE5"/>
+  <text x="846" y="265" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#059669">MEDIUM</text>
+  <text x="842" y="289" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#9CA3AF" text-decoration="line-through">User onboarding flow</text>
+  <text x="842" y="306" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">Tutorial & first-run experience</text>
+  <text x="842" y="320" font-family="system-ui, sans-serif" font-size="10" fill="#9CA3AF">✅ Completed Aug 5</text>
+
+  <!-- Stripe pattern at bottom -->
+  <rect x="824" y="340" width="336" height="50" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4" filter="url(#cardShadow)"/>
+  <text x="992" y="370" font-family="system-ui, sans-serif" font-size="11" fill="#9CA3AF">✨ 2 more completed...</text>
+
+  <!-- Footer -->
+  <rect x="0" y="630" width="1200" height="0" fill="#1F2937"/>
+</svg>
