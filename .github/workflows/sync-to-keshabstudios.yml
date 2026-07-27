@@ -8,17 +8,14 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          # EXACT same approach as the successful test run
-          cd /tmp
-          git init test-repo
-          cd test-repo
-          git remote add origin https://github.com/Keshab1997/task-management-app.git
-          git fetch origin main
-          git checkout FETCH_HEAD -b main
           git push --force \
             "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
-            main 2>&1
+            main
