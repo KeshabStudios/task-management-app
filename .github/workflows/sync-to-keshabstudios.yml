@@ -11,15 +11,14 @@ jobs:
       - name: Push to KeshabStudios
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Clone using the default GITHUB_TOKEN
-          git clone --bare \
-            "https://x-access-token:${GH_TOKEN}@github.com/Keshab1997/task-management-app.git" \
-            /tmp/repo
-
-          # Push using PAT
-          cd /tmp/repo
-          git remote add target \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git"
-          git push target --mirror --force
+          # Fresh repo - avoids actions/checkout credential pollution
+          cd /tmp
+          git init repo
+          cd repo
+          git remote add origin https://github.com/Keshab1997/task-management-app.git
+          git fetch origin main
+          git reset --hard origin/main
+          git push --force \
+            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
+            main
