@@ -16,11 +16,6 @@ jobs:
         env:
           PAT: ${{ secrets.KESHASTUDIOS_PAT }}
         run: |
-          # Remove interfering credential helpers from actions/checkout
-          git config --global --unset-all credential.helper || true
-          git config --global --unset-all http.https://github.com/.extraheader || true
-
-          # Push directly with our PAT
-          git push --force \
-            "https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git" \
-            main
+          # Use the already checked-out repo and push to target
+          git push --force --mirror \
+            https://KeshabStudios:${PAT}@github.com/KeshabStudios/task-management-app.git
