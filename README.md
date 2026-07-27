@@ -24,7 +24,7 @@
   </p>
 
   <br/>
-  <img src="public/taskflow-banner.svg" alt="TaskFlow Kanban Board" width="800" style="border-radius: 12px; border: 1px solid #e5e7eb;"/>
+  <img src="public/app-screenshot.png" alt="TaskFlow Kanban Board" width="800" style="border-radius: 12px; border: 1px solid #e5e7eb;"/>
   <br/>
   <br/>
 </div>
