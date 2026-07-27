@@ -185,5 +185,5 @@ Search by title/description, filter by Status, Priority, or Category. Click ✕ 
 <div align="center">
   <sub>Built with ❤️ using React + TypeScript + Tailwind CSS</sub>
   <br/>
-  <sub>© 2024 TaskFlow. All rights reserved.</sub>
+  <sub>© 2026 TaskFlow. All rights reserved.</sub>
 </div>
